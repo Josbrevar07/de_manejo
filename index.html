@@ -1,0 +1,963 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clases de Manejo Personalizadas | Josué</title>
+    <!-- FontAwesome para los íconos -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #ffcc00; /* Amarillo tránsito */
+        --secondary: #1a1a1a; /* Oscuro general */
+        --light: #f4f4f4;
+        --text: #333333;
+        --stats-bg: #0b131a; /* Fondo oscuro contadores */
+        --stats-num: #00bcd4; /* Color cyan */
+        --card-bg: #1e293b; /* Fondo oscuro tarjetas */
+        --footer-top-bg: #17202a; /* Fondo superior footer */
+        --footer-main-bg: #111821; /* Fondo principal footer */
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--stats-bg);
+        color: white;
+        line-height: 1.6;
+      }
+
+      /* Nav Bar */
+      nav {
+        background-color: var(--secondary);
+        color: white;
+        padding: 1rem 2rem;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px solid var(--primary);
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 1rem;
+        font-weight: bold;
+        transition: color 0.3s;
+      }
+
+      nav a:hover {
+        color: var(--primary);
+      }
+
+      /* Hero Section */
+      header {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1920&q=80")
+            center/cover;
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+      }
+
+      header h1 {
+        font-size: 3rem;
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+
+      /* Floating Social Bar */
+      .social-bar {
+        position: fixed;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        z-index: 9999;
+        transition: all 0.3s ease;
+      }
+
+      .social-bar a {
+        background-color: var(--secondary);
+        color: white;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.5rem;
+        text-decoration: none;
+        margin-bottom: 5px;
+        border-radius: 10px 0 0 10px;
+        transition:
+          width 0.3s,
+          background-color 0.3s;
+      }
+
+      .social-bar a:hover {
+        width: 70px;
+        background-color: var(--primary);
+        color: var(--secondary);
+      }
+
+      .whatsapp {
+        background-color: #25d366 !important;
+      }
+      .facebook {
+        background-color: #1877f2 !important;
+      }
+      .instagram {
+        background-color: #e40b89 !important;
+      }
+      .youtube {
+        background-color: #f10505 !important;
+      }
+
+      /* Image Grid Services Section */
+      .services-container {
+        padding: 50px 20px;
+        max-width: 1400px;
+        margin: auto;
+      }
+
+      .services-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .services-header h2 {
+        color: var(--stats-num);
+        font-size: 2.2rem;
+        margin-bottom: 5px;
+      }
+
+      .services-header p {
+        color: #d1d5db;
+        font-size: 1.1rem;
+      }
+
+      .img-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+
+      .img-card {
+        background-color: var(--card-bg);
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s;
+      }
+
+      .img-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0, 188, 212, 0.2);
+      }
+
+      .img-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .img-card-content {
+        padding: 20px;
+        text-align: center;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .img-card h3 {
+        color: var(--stats-num);
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+        line-height: 1.3;
+      }
+
+      .img-card ul {
+        list-style: none;
+        padding: 0;
+        margin-bottom: 20px;
+        color: var(--stats-num);
+        font-size: 0.95rem;
+        font-weight: bold;
+      }
+
+      .card-socials {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-top: auto;
+      }
+
+      .card-socials i {
+        color: var(--stats-num);
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .card-socials i:hover {
+        color: white;
+      }
+
+      /* Animated Statistics Section */
+      .counter-section {
+        background-color: var(--stats-bg);
+        padding: 60px 20px;
+        border-top: 1px solid #1e293b;
+        border-bottom: 1px solid #1e293b;
+      }
+
+      .counter-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: auto;
+        text-align: center;
+      }
+
+      .counter-box i {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+      }
+
+      .counter-number {
+        font-size: 3.5rem;
+        font-weight: bold;
+        color: var(--stats-num);
+        margin-bottom: 10px;
+        line-height: 1;
+      }
+
+      .counter-text {
+        font-size: 0.95rem;
+        color: #d1d5db;
+      }
+
+      /* FAQ Accordion */
+      .faq-section {
+        padding: 50px 20px;
+        max-width: 1000px;
+        margin: auto;
+      }
+
+      .faq-item {
+        background: var(--card-bg);
+        margin-bottom: 10px;
+        border-radius: 5px;
+        overflow: hidden;
+      }
+
+      .faq-question {
+        background-color: var(--card-bg);
+        color: white;
+        padding: 15px 20px;
+        width: 100%;
+        text-align: left;
+        border: none;
+        border-bottom: 1px solid #334155;
+        outline: none;
+        cursor: pointer;
+        font-size: 1.1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: background 0.3s;
+      }
+
+      .faq-question:hover,
+      .faq-question.active {
+        background-color: #334155;
+        color: var(--stats-num);
+      }
+
+      .faq-answer {
+        padding: 0 20px;
+        background-color: var(--card-bg);
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.3s ease-out,
+          padding 0.3s ease;
+        color: #d1d5db;
+      }
+
+      /* NEW FOOTER SECTION */
+      .site-footer {
+        background-color: var(--footer-main-bg);
+        color: #d1d5db;
+        font-size: 0.95rem;
+      }
+
+      /* Footer Top */
+      .footer-top {
+        background-color: var(--footer-top-bg);
+        text-align: center;
+        padding: 40px 20px;
+        border-bottom: 1px solid #2d3748;
+      }
+
+      .footer-top h2 {
+        color: var(--stats-num);
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+      }
+
+      .footer-top p {
+        margin-bottom: 20px;
+        color: white;
+        font-weight: 500;
+      }
+
+      .footer-top-icons {
+        margin-bottom: 20px;
+      }
+
+      .footer-top-icons i {
+        color: var(--stats-num);
+        font-size: 1.6rem;
+        margin: 0 10px;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .footer-top-icons i:hover {
+        color: white;
+      }
+
+      /* Footer Main Grid */
+      .footer-main {
+        padding: 50px 20px;
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 40px;
+        text-align: left;
+      }
+
+      .footer-col h3 {
+        color: var(--stats-num);
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+      }
+
+      .footer-col ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 12px;
+      }
+
+      .footer-col a {
+        color: #d1d5db;
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+
+      .footer-col a:hover {
+        color: var(--stats-num);
+      }
+
+      .contact-info p {
+        margin-bottom: 12px;
+      }
+
+      /* Footer Bottom */
+      .footer-bottom {
+        text-align: center;
+        padding: 25px 20px;
+        background-color: #0f151c;
+        border-top: 1px solid #2d3748;
+      }
+
+      .footer-bottom p {
+        margin-bottom: 15px;
+      }
+
+      .footer-bottom-icons i {
+        color: white;
+        font-size: 1.3rem;
+        margin: 0 10px;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .footer-bottom-icons i:hover {
+        color: var(--stats-num);
+      }
+
+      /* Responsive */
+      @media (max-width: 1024px) {
+        .img-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          gap: 10px;
+        }
+        header h1 {
+          font-size: 2rem;
+        }
+        .img-grid {
+          grid-template-columns: 1fr;
+        }
+        .counter-grid {
+          grid-template-columns: 1fr;
+          gap: 50px;
+        }
+        .footer-grid {
+          text-align: center;
+        } /* Centers footer text on mobile */
+        .social-bar {
+          top: auto;
+          bottom: 0;
+          right: 0;
+          width: 100%;
+          transform: none;
+          flex-direction: row;
+          justify-content: space-around;
+          background: var(--secondary);
+        }
+        .social-bar a {
+          border-radius: 0;
+          margin-bottom: 0;
+          width: 100%;
+          flex: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Nav -->
+    <nav>
+      <div class="logo">
+        <h2>
+          <i class="fa-solid fa-car-side" style="color: var(--stats-num)"></i>
+          clases-de-manejo-personalizadas.com
+        </h2>
+      </div>
+      <div class="links">
+        <a href="#servicios">Servicios</a>
+        <a href="#estadisticas">Estadísticas</a>
+        <a href="#faq">Preguntas</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+
+    <!-- Social Bar -->
+    <div class="social-bar">
+      <a
+        href="https://wa.me/50686917316"
+        target="_blank"
+        class="whatsapp"
+        title="WhatsApp"
+        ><i class="fa-brands fa-whatsapp"></i
+      ></a>
+      <a
+        href="https://wa.me/50686917316"
+        target="_blank"
+        class="instagram"
+        title="Instragram"
+        ><i class="fa-brands fa-instagram"></i
+      ></a>
+      <a
+        href="https://wa.me/50686917316"
+        target="_blank"
+        class="youtube"
+        title="YouTube"
+        ><i class="fa-brands fa-youtube"></i
+      ></a>
+      <a href="#" class="facebook" title="Facebook"
+        ><i class="fa-brands fa-facebook-f"></i
+      ></a>
+      <a href="tel:+50686917316" title="Llamar"
+        ><i class="fa-solid fa-phone"></i
+      ></a>
+    </div>
+
+    <header>
+      <h1>Clases de Manejo Personalizadas Josué, ¡Para servirle!</h1>
+      <p>¡Bienvenido o bienvenida a esta página web!</p>
+    </header>
+
+    <!-- Services Grid -->
+    <section id="servicios" class="services-container">
+      <div class="services-header">
+        <h2>Servicios que tenemos, a su completa disposición</h2>
+        <p>Si necesita alguno no dude, en contactarnos</p>
+      </div>
+
+      <div class="img-grid">
+        <div class="img-card">
+          <img src="Toyota_yaris.jpg" alt="Carro" />
+          <div class="img-card-content">
+            <h3>Clases de manejo personalizadas, para carro.</h3>
+            <ul>
+              <li>-Principiante.</li>
+              <li>-Intermedio.</li>
+              <li>-Avanzado.</li>
+              <li>-Automático-manual.</li>
+            </ul>
+            <div class="card-socials">
+              <i class="fa-brands fa-whatsapp"></i>
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-youtube"></i>
+              <i class="fa-solid fa-globe"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img src="Yamaha_mt07.jpg" alt="Moto" />
+          <div class="img-card-content">
+            <h3>Clases de manejo personalizadas, para moto.</h3>
+            <ul>
+              <li>-Principiante.</li>
+              <li>-Intermedio.</li>
+              <li>-Avanzado.</li>
+              <li>-Cualquier cilindraje.</li>
+            </ul>
+            <div class="card-socials">
+              <i class="fa-brands fa-whatsapp"></i>
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-youtube"></i>
+              <i class="fa-solid fa-globe"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img
+            src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=600&q=80"
+            alt="Licencia B1"
+          />
+          <div class="img-card-content">
+            <h3>
+              Le asesoramos para obtener su licencia de conducir tipo B-1.
+            </h3>
+            <ul>
+              <li>-Práctica de zig-zag y reversa.</li>
+              <li>-Lo que debe hacer.</li>
+              <li>-Lo que no debe hacer.</li>
+              <li>-Consejos y más.</li>
+            </ul>
+            <div class="card-socials">
+              <i class="fa-brands fa-whatsapp"></i>
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-youtube"></i>
+              <i class="fa-solid fa-globe"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img
+            src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=600&q=80"
+            alt="Licencia A"
+          />
+          <div class="img-card-content">
+            <h3>Le asesoramos para obtener su licencia de conducir tipo A.</h3>
+            <ul>
+              <li>-Práctica de zig zag.</li>
+              <li>-Lo que debe hacer.</li>
+              <li>-Lo que no debe hacer.</li>
+              <li>-Consejos y más.</li>
+            </ul>
+            <div class="card-socials">
+              <i class="fa-brands fa-whatsapp"></i>
+              <i class="fa-brands fa-facebook"></i>
+              <i class="fa-brands fa-instagram"></i>
+              <i class="fa-brands fa-youtube"></i>
+              <i class="fa-solid fa-globe"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img
+            src="https://images.unsplash.com/photo-1516541603509-f8c6e267d3e2?auto=format&fit=crop&w=600&q=80"
+            alt="Sede"
+          />
+          <div class="img-card-content">
+            <h3>
+              Lo llevamos a cualquier sede del país para que realice su prueba
+              práctica de manejo.
+            </h3>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img
+            src="https://images.unsplash.com/photo-1520610368153-066347101eb6?auto=format&fit=crop&w=600&q=80"
+            alt="Teórica"
+          />
+          <div class="img-card-content">
+            <h3>
+              Lo llevamos a cualquier sede del país para que realice su prueba
+              teórica de manejo.
+            </h3>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img
+            src="https://images.unsplash.com/photo-1581092334651-ddf26d9a09d0?auto=format&fit=crop&w=600&q=80"
+            alt="Cosevi"
+          />
+          <div class="img-card-content">
+            <h3>
+              Lo llevamos a cualquier sede del país para que pueda solicitar el
+              usuario de Cosevi.
+            </h3>
+          </div>
+        </div>
+
+        <div class="img-card">
+          <img
+            src="https://images.unsplash.com/photo-1619642751056-25f385c74291?auto=format&fit=crop&w=600&q=80"
+            alt="Dekra"
+          />
+          <div class="img-card-content">
+            <h3>
+              Le sacamos la cita y llevamos su vehículo a Dekra, si no tiene
+              tiempo para ello. ¡Será un gusto poder servirle!
+            </h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="estadisticas" class="counter-section">
+      <div class="counter-grid">
+        <div class="counter-box">
+          <i class="fa-regular fa-face-smile" style="color: #4caf50"></i>
+          <div class="counter-number" data-target="81" data-suffix="">0</div>
+          <p class="counter-text">
+            personas llevadas, a la sede de su prueba práctica. Y la han
+            aprobado.
+          </p>
+        </div>
+        <div class="counter-box">
+          <i class="fa-solid fa-file-lines" style="color: #2196f3"></i>
+          <div class="counter-number" data-target="31" data-suffix="">0</div>
+          <p class="counter-text">personas, han aprobado su prueba teórica.</p>
+        </div>
+        <div class="counter-box">
+          <i class="fa-solid fa-list-check" style="color: #ffc107"></i>
+          <div class="counter-number" data-target="60" data-suffix="">0</div>
+          <p class="counter-text">
+            vehículos se les ha sacado la cita, y han sido llevados a la IVE
+            (Inspección Técnica Vehicular) (DEKRA).
+          </p>
+        </div>
+        <div class="counter-box">
+          <i class="fa-brands fa-whatsapp" style="color: #f44336"></i>
+          <div class="counter-number" data-target="24" data-suffix="/7">
+            0/7
+          </div>
+          <p class="counter-text">
+            Tratamos de contestar los mensajes a la brevedad posible. Al
+            WhatsApp o alguna otra red social.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+      <h2
+        style="text-align: center; margin-bottom: 30px; color: var(--stats-num)"
+      >
+        Preguntas Frecuentes (Ley 9078)
+      </h2>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          1. ¿Qué necesito para obtener la licencia en Costa Rica?
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <br />
+          <p>
+            Presentarse en una oficina de COSEVI con su cédula vigente y correo
+            electrónico. Se le asignará un usuario para matricular. Menores
+            deben ir con encargado legal.
+          </p>
+          <br />
+        </div>
+        <button class="faq-question">
+          2. ¿Qué necesito para obtener la licencia en Costa Rica?
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <br />
+          <p>
+            Presentarse en una oficina de COSEVI con su cédula vigente y correo
+            electrónico. Se le asignará un usuario para matricular. Menores
+            deben ir con encargado legal.
+          </p>
+          <br />
+        </div>
+        <button class="faq-question">
+          3. ¿Qué necesito para obtener la licencia en Costa Rica?
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <br />
+          <p>
+            Presentarse en una oficina de COSEVI con su cédula vigente y correo
+            electrónico. Se le asignará un usuario para matricular. Menores
+            deben ir con encargado legal.
+          </p>
+          <br />
+        </div>
+        <button class="faq-question">
+          4. ¿Qué necesito para obtener la licencia en Costa Rica?
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <br />
+          <p>
+            Presentarse en una oficina de COSEVI con su cédula vigente y correo
+            electrónico. Se le asignará un usuario para matricular. Menores
+            deben ir con encargado legal.
+          </p>
+          <br />
+        </div>
+      </div>
+    </section>
+    <!-- FAQ -->
+    <section id="faq2" class="faq-section">
+      <h2
+        style="text-align: center; margin-bottom: 30px; color: var(--stats-num)"
+      >
+        Preguntas Frecuentes (Ley 9078)
+      </h2>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          1. ¿Qué necesito para obtener la licencia en Costa Rica?
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <br />
+          <p>
+            Presentarse en una oficina de COSEVI con su cédula vigente y correo
+            electrónico. Se le asignará un usuario para matricular. Menores
+            deben ir con encargado legal.
+          </p>
+          <br />
+        </div>
+        <button class="faq-question">
+          2. ¿Qué necesito para obtener la licencia en Costa Rica?
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <br />
+          <p>
+            Presentarse en una oficina de COSEVI con su cédula vigente y correo
+            electrónico. Se le asignará un usuario para matricular. Menores
+            deben ir con encargado legal.
+          </p>
+          <br />
+        </div>
+        <button class="faq-question">
+          3. ¿Qué necesito para obtener la licencia en Costa Rica?
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <br />
+          <p>
+            Presentarse en una oficina de COSEVI con su cédula vigente y correo
+            electrónico. Se le asignará un usuario para matricular. Menores
+            deben ir con encargado legal.
+          </p>
+          <br />
+        </div>
+        <button class="faq-question">
+          4. ¿Qué necesito para obtener la licencia en Costa Rica?
+          <i class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div class="faq-answer">
+          <br />
+          <p>
+            Presentarse en una oficina de COSEVI con su cédula vigente y correo
+            electrónico. Se le asignará un usuario para matricular. Menores
+            deben ir con encargado legal.
+          </p>
+          <br />
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW RESPONSIVE FOOTER (From Image 3) -->
+    <footer id="contacto" class="site-footer">
+      <!-- Footer Top: CTA & Location -->
+      <div class="footer-top">
+        <h2>Contacto y redes sociales</h2>
+        <p>¡Estamos a su completa disposición y para servirle!</p>
+        <div class="footer-top-icons">
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-chrome"></i></a>
+        </div>
+        <p style="font-weight: normal">
+          Página web elaborada y diseñada en, Santiago de Puriscal, San José,
+          Costa Rica.
+        </p>
+      </div>
+
+      <!-- Footer Main: 4 Column Grid -->
+      <div class="footer-main">
+        <div class="footer-grid">
+          <!-- Column 1 -->
+          <div class="footer-col">
+            <h3>clases-de-manejo-<br />personalizadas.com</h3>
+            <p>
+              Acompañamiento, supervisión y guía para, una conducción segura.
+            </p>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="footer-col">
+            <h3>Enlaces útiles</h3>
+            <ul>
+              <li><a href="#">Nuestros servicios</a></li>
+              <li><a href="#">Preguntas frecuentes</a></li>
+              <li><a href="#">Otros servicios para usted</a></li>
+              <li><a href="#">Nuestros servicios en resumen</a></li>
+              <li>
+                <a href="#"
+                  >Ejercicio en línea de verbos irregulares en inglés</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 3 -->
+          <div class="footer-col">
+            <h3>Más enlaces útiles</h3>
+            <ul>
+              <li><a href="#">Blog del profe Josué 2.0</a></li>
+              <li><a href="#">Servicio de impresiones y más</a></li>
+              <li>
+                <a href="#">Ejercicio en línea de tildar o no palabras</a>
+              </li>
+              <li>
+                <a href="#">Ejercicio en línea del examen teórico de manejo</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Column 4 -->
+          <div class="footer-col contact-info">
+            <h3>Contáctenos</h3>
+            <p>Santiago de Puriscal,<br />San José,<br />Costa Rica.</p>
+            <p>Teléfono (+506) 8691-7316</p>
+            <p>Email: josbrevar07@gmail.com</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom: Copyright -->
+      <div class="footer-bottom">
+        <p>Designed by: Josbrevar07. &copy; 2026. All Rights Reserved</p>
+        <div class="footer-bottom-icons">
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#"><i class="fa-brands fa-chrome"></i></a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // FAQ Accordion
+      const faqQuestions = document.querySelectorAll(".faq-question");
+      faqQuestions.forEach((question) => {
+        question.addEventListener("click", () => {
+          const active = document.querySelector(".faq-question.active");
+          if (active && active !== question) {
+            active.classList.remove("active");
+            active.nextElementSibling.style.maxHeight = null;
+          }
+          question.classList.toggle("active");
+          const answer = question.nextElementSibling;
+          answer.style.maxHeight = question.classList.contains("active")
+            ? answer.scrollHeight + "px"
+            : null;
+        });
+      });
+
+      // Counters
+      const counters = document.querySelectorAll(".counter-number");
+      const counterObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              counters.forEach((counter) => {
+                const target = +counter.getAttribute("data-target");
+                const suffix = counter.getAttribute("data-suffix");
+                let count = 0;
+                const inc = target / 50;
+                const updateCount = () => {
+                  if (count < target) {
+                    count += inc;
+                    counter.innerText = Math.ceil(count) + suffix;
+                    setTimeout(updateCount, 40);
+                  } else {
+                    counter.innerText = target + suffix;
+                  }
+                };
+                updateCount();
+              });
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+      const statsSection = document.querySelector(".counter-section");
+      if (statsSection) {
+        counterObserver.observe(statsSection);
+      }
+    </script>
+  </body>
+</html>
